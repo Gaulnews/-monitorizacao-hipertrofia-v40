@@ -1,0 +1,46 @@
+{
+  "component": "InteractiveSimulationEngine",
+  "version": "4.0",
+  "props": {
+    "id": "sim_determinantes_hipertrofia_v40",
+    "title": "Monitorização de Determinantes da Hipertrofia Muscular (Moesgaard 2022 / Bartolomei 2023)",
+    "initialState": {
+      "faseClinica": "fase_1"
+    },
+    "layout": {
+      "type": "dashboard-clinico",
+      "controls": {
+        "timeline": [
+          { "value": "fase_1", "label": "Período 1: Adaptação Neural (Semanas 0-4)" },
+          { "value": "fase_2", "label": "Período 2: Tensão Mecânica (Semanas 5-12)" },
+          { "value": "fase_3", "label": "Período 3: Acomodação Biológica (Semanas 13-24)" }
+        ]
+      },
+      "visualizers": [
+        { "id": "taxa_sintese", "type": "gauge", "label": "Eficácia da Síntese Proteica (Via mTORC1)" },
+        { "id": "determinante_primario", "type": "highlight-card", "label": "Determinante Primário do Crescimento" },
+        { "id": "intervencao_v40", "type": "action-box", "label": "Manobra Algorítmica (Motor V40)" }
+      ]
+    },
+    "logicHooks": {
+      "fase_1": {
+        "taxa_sintese": "70%",
+        "determinante": "Coordenação Intramuscular e Inibição do OTG",
+        "feedback": "Fase de Ganhos Iniciais (Newbie/Neural Gains): A força sobe vertiginosamente devido à otimização do recrutamento de Unidades Motoras (SNC). A hipertrofia miofibrilar real ainda é incipiente.",
+        "intervencao": "Manter Sobrecarga Progressiva Linear. Foco estrito na técnica e no aumento gradual do Volume Load. A arquitetura não necessita de ondulações complexas."
+      },
+      "fase_2": {
+        "taxa_sintese": "95%",
+        "determinante": "Volume-Load Equalizado (Tensão Mecânica)",
+        "feedback": "Pico Morfológico: O teto neural foi atingido. A hipertrofia agora depende do acúmulo de Tensão Mecânica e Estresse Metabólico. (Moesgaard et al., 2022)",
+        "intervencao": "Monitoramento estrito de sRPE e Volume Load (Séries x Reps x Carga). O algoritmo deve assegurar que o volume total de trabalho seja progressivo e consistente."
+      },
+      "fase_3": {
+        "taxa_sintese": "30% (Risco de Platô)",
+        "determinante": "Gestão de Fadiga e Variação de Estímulo",
+        "feedback": "Efeito Teto (Acomodação Biológica): O músculo esquelético tornou-se refratário ao estímulo monótono. A Carga Constante falha em recrutar Fibras IIx virgens. Risco de Overtraining periférico.",
+        "intervencao": "Gatilho de Periodização Acionado: O V40 deve transitar para Periodização em Blocos ou Ondulatória Diária (DUP). A variação extrema de zonas de intensidade (Sessão Mista - Bartolomei 2023) é mandatória para quebrar o platô anabólico."
+      }
+    }
+  }
+}
